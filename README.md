@@ -11,6 +11,7 @@ Banco de preguntas de práctica para certificaciones de Microsoft, AWS y GitHub,
 Tipos de pregunta:
 
 - Opción única y opción múltiple.
+- Selectores por destino (`sel`): preguntas HOTSPOT y de arrastrar y soltar. Cada destino tiene su selector con las opciones posibles.
 - Ordenación (`ord:true`): cada paso tiene un selector numérico (1 = primero, 2 = segundo…). Los pasos se mezclan siempre.
 
 ## Pruebas disponibles
@@ -21,7 +22,7 @@ La lista completa y el número de preguntas están en los archivos `data-*.js`; 
 |---|---|
 | Java y SQL | Java 8 HackerRank, Java SoftServe (y ampliado), Java 21, SQL, Java Senior, Java BairesDev |
 | Aptitudes y lógica | TestGorilla, BairesDev (resolución de problemas), Santander (comprensión verbal), HackerRank 23people |
-| Certificaciones Microsoft | AI-103 (4 bancos), AI-200, DP-300, DP-600 (2 bancos), SC-900 |
+| Certificaciones Microsoft | AI-103 (5 bancos), AI-200, DP-300, DP-600 (2 bancos), SC-900 |
 | Certificaciones AWS | Cloud Practitioner, Solutions Architect Associate (SAA-C03) |
 | Certificaciones GitHub | GH-600 Agentic AI Developer |
 | Otras | Fundamentos de ciberseguridad e infraestructura (Alkemy) |
@@ -47,14 +48,15 @@ const X_Q = [{
   t: "tema",
   n: "explicación",
   code: "texto opcional",
-  ord: true                       // opcional: pregunta de ordenación
+  ord: true,                      // opcional: pregunta de ordenación
+  sel: [{l:"destino", o:["opción"], c:0}]  // opcional: un selector por destino (o:[] y c:[] en la pregunta)
 }];
 const X_E = [];                   // explicación por opción, opcional
 ```
 
 ## Agregar o regenerar un banco
 
-1. Escribe el banco en `scripts/bank_src/<nombre>.py` con `q(...)` (opción única o múltiple) y `o(...)` (ordenación) de `common.py`.
+1. Escribe el banco en `scripts/bank_src/<nombre>.py` con `q(...)` (opción única o múltiple), `o(...)` (ordenación) y `s(...)` (selectores) de `common.py`.
 2. Genera los datos: `python3 scripts/bank_src/<nombre>.py` (crea `data-<nombre>.js` en la raíz del repo; ejecútalo desde ahí).
 3. Registra la prueba: agrega la etiqueta `<script src="data-<nombre>.js">` y una entrada en el arreglo de pruebas de `index.html`, y el archivo en la lista de `build.py`.
 4. Regenera el archivo único: `python3 build.py`.
