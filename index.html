@@ -37,6 +37,7 @@ pre.code{background:#fff;border:1px solid #ccd;border-radius:6px;padding:.8rem;o
 <script src="data-ai103-pdf.js"></script>
 <script src="data-ai103-cases.js"></script>
 <script src="data-ai103-examples.js"></script>
+<script src="data-ai103-train.js"></script>
 <script src="data-saa.js"></script>
 <script>
 const app=document.getElementById('app');
@@ -52,6 +53,7 @@ const TESTS=[{id:'hr',title:'Java 8 – HackerRank',Q:HR_Q,E:HR_E},{id:'ss',titl
 {id:'ai103b',g:'Certificaciones',title:'AI-103 Azure AI Apps and Agents Developer: banco de práctica (PDF)',Q:AI103B_Q,E:AI103B_E},
 {id:'ai103c',g:'Certificaciones',title:'AI-103: casos y escenarios (preguntas originales)',Q:AI103C_Q,E:AI103C_E},
 {id:'ai103d',g:'Certificaciones',title:'AI-103: 15 ejemplos resueltos por dominio',Q:AI103D_Q,E:AI103D_E},
+{id:'ai103e',g:'Certificaciones',title:'AI-103: Train Questions (Exam A, 30 preguntas con hotspot y arrastrar)',Q:AI103T_Q,E:AI103T_E},
 {id:'sc900',g:'Certificaciones',title:'SC-900: Seguridad, cumplimiento e identidad de Microsoft',Q:SC900_Q,E:SC900_E},
 {id:'dp600',g:'Certificaciones',title:'DP-600: Microsoft Fabric Analytics Engineer',Q:DP600_Q,E:DP600_E},
 {id:'dp600l',g:'Certificaciones',title:'DP-600: evaluaciones de Learn y laboratorio de DAX',Q:DP600L_Q,E:DP600L_E},
@@ -103,6 +105,10 @@ function show(){ answers=[]; renderQ(i); }
 
 function feedback(pos){
   const {q,k}=list[pos], r=answers[pos], ex=T.E[k]||[];
+  if(q.sel){
+    const rows='<ul>'+q.sel.map((t,x)=>`<li>${esc(t.l)}: <b>${esc(t.o[t.c])}</b></li>`).join('')+'</ul>';
+    return `<div class="banner ${r.good?'g':'r'}"><b>${r.good?'Correcto':'Incorrecto'}:</b> las selecciones correctas son:${rows}${q.n?'<i>'+esc(q.n)+'</i>':''}</div>`;
+  }
   if(q.ord){
     const seq='<ol>'+q.o.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>';
     return `<div class="banner ${r.good?'g':'r'}"><b>${r.good?'Correcto':'Incorrecto'}:</b> el orden correcto es:${seq}${q.n?'<i>'+esc(q.n)+'</i>':''}</div>`;
@@ -123,8 +129,8 @@ function renderQ(pos){
   app.innerHTML=`<div class="layout"><nav><div class="meta">Preguntas</div>${nav}</nav><div class="main">
   <div class="meta">${T.title}${q.t?' · '+esc(q.t):''} · Pregunta ${pos+1} de ${list.length} · Aciertos: ${score}${r&&pos<i?' · <b>Revisando</b>':''}</div>
   <div class="bar"><div style="width:${i/list.length*100}%"></div></div>
-  <h2 style="font-size:1.1rem">${esc(q.q)}</h2>${q.code?`<pre class="code">${esc(q.code)}</pre>`:''}${q.ord?'<div class="meta">Asigna a cada paso su posición (1 = primero).</div>':multi?'<div class="meta">Selecciona una o más.</div>':''}
-  <div id="fb">${r?feedback(pos):''}</div><div id="opts">${q.ord?order.map(x=>{const v=r?r.sel[x]:'';return `<label class="opt"><select class="os" data-x="${x}" ${r?'disabled':''}><option value="">–</option>${q.o.map((_,p)=>`<option value="${p+1}" ${v==p+1?'selected':''}>${p+1}</option>`).join('')}</select> ${esc(q.o[x])}</label>`}).join(''):order.map(x=>`<label class="opt"><input type="${multi?'checkbox':'radio'}" name="o" value="${x}" ${r?'disabled':''} ${r&&r.sel.includes(x)?'checked':''}> ${esc(q.o[x])}</label>`).join('')}</div>
+  <h2 style="font-size:1.1rem">${esc(q.q)}</h2>${q.code?`<pre class="code">${esc(q.code)}</pre>`:''}${q.sel?'<div class="meta">Elige una opción en cada selector.</div>':q.ord?'<div class="meta">Asigna a cada paso su posición (1 = primero).</div>':multi?'<div class="meta">Selecciona una o más.</div>':''}
+  <div id="fb">${r?feedback(pos):''}</div><div id="opts">${q.sel?q.sel.map((t,x)=>{const v=r?r.sel[x]:'';return `<label class="opt"><select class="ss" data-x="${x}" ${r?'disabled':''}><option value="">–</option>${t.o.map((u,p)=>`<option value="${p}" ${v!==''&&v===p?'selected':''}>${esc(u)}</option>`).join('')}</select> ${esc(t.l)}</label>`}).join(''):q.ord?order.map(x=>{const v=r?r.sel[x]:'';return `<label class="opt"><select class="os" data-x="${x}" ${r?'disabled':''}><option value="">–</option>${q.o.map((_,p)=>`<option value="${p+1}" ${v==p+1?'selected':''}>${p+1}</option>`).join('')}</select> ${esc(q.o[x])}</label>`}).join(''):order.map(x=>`<label class="opt"><input type="${multi?'checkbox':'radio'}" name="o" value="${x}" ${r?'disabled':''} ${r&&r.sel.includes(x)?'checked':''}> ${esc(q.o[x])}</label>`).join('')}</div>
   <button id="chk">${!r?'Comprobar':pos<i?'Volver a la pregunta actual':(i+1<list.length?'Siguiente':'Ver resultado')}</button></div></div>`;
   app.querySelectorAll('button.nb').forEach(b=>b.onclick=()=>renderQ(+b.dataset.p));
   document.getElementById('chk').onclick=()=>{
@@ -136,6 +142,13 @@ function renderQ(pos){
 
 function check(pos){
   const {q,k}=list[pos];
+  if(q.sel){
+    const val=q.sel.map((_,x)=>document.querySelector('select.ss[data-x="'+x+'"]').value);
+    if(val.some(v=>v==='')){alert('Elige una opción en cada selector.');return}
+    const sel=val.map(Number), good=q.sel.every((t,x)=>sel[x]===t.c);
+    answers[pos]={sel,good}; if(good)score++; else wrong.push(k);
+    return renderQ(pos);
+  }
   if(q.ord){
     const sels=[...document.querySelectorAll('select.os')], val={};
     sels.forEach(e=>val[+e.dataset.x]=+e.value);
