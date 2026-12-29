@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Práctica Java</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:1000px;margin:2rem auto;padding:0 1rem;background:#f5f6f8;color:#222}
+.card{background:#fff;border-radius:10px;padding:1.5rem;box-shadow:0 1px 4px #0002}
+h1{font-size:1.4rem}.meta{color:#666;font-size:.9rem;margin-bottom:.5rem}
+select.os{margin-right:.5rem;padding:.2rem}.banner ol{margin:.4rem 0 .6rem 1.2rem;padding:0}label.opt{display:block;padding:.7rem .9rem;margin:.5rem 0;border:2px solid #ddd;border-radius:8px;cursor:pointer}
+label.opt:hover{background:#f0f4ff}
+.ok{border-color:#2e9e4f!important;background:#e6f6ea}.bad{border-color:#d33!important;background:#fde8e8}
+.banner{padding:1rem;border-radius:8px;margin:.8rem 0;font-size:.92rem;line-height:1.4;border:1px solid}.banner.r{background:#fde8e8;border-color:#e08a8a;color:#8a1c1c}.banner.g{background:#e6f6ea;border-color:#7cc592;color:#17602f}
+.note{margin-top:1rem;padding:.8rem;background:#fff8e1;border-radius:8px;font-size:.92rem}
+button{padding:.6rem 1.2rem;border:0;border-radius:8px;background:#2f5fd0;color:#fff;font-size:1rem;cursor:pointer;margin:.8rem .5rem 0 0}
+button.sec{background:#777}button:disabled{opacity:.5}
+.bar{height:6px;background:#ddd;border-radius:3px;margin-bottom:1rem}.bar div{height:100%;background:#2f5fd0;border-radius:3px}
+pre.code{background:#fff;border:1px solid #ccd;border-radius:6px;padding:.8rem;overflow:auto;font-size:.9rem}button.big{display:block;width:100%;text-align:left;font-size:1.1rem;padding:1rem;margin:.6rem 0}button.big small{opacity:.8}.layout{display:flex;gap:1rem}nav{width:92px;flex-shrink:0;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;max-height:75vh;overflow:auto;border-right:1px solid #ddd;padding-right:.8rem}nav .meta{width:100%}.main{flex:1;min-width:0}.nb{margin:0;padding:.35rem 0;width:36px;background:#ddd;color:#222;font-size:.85rem}.nb.g{background:#2e9e4f;color:#fff}.nb.r{background:#d33;color:#fff}.nb.cur{outline:3px solid #2f5fd0}.nb:disabled{opacity:.45;cursor:default}</style></head><body><div class="card" id="app"></div>
+<script src="data-hackerrank.js"></script>
+<script src="data-softserve.js"></script>
+<script src="data-java21.js"></script>
+<script src="data-sql.js"></script>
+<script src="data-senior.js"></script>
+<script src="data-aws.js"></script>
+<script src="data-ai200.js"></script>
+<script src="data-dp300.js"></script>
+<script src="data-ai103.js"></script>
+<script src="data-gh600.js"></script>
+<script src="data-sc900.js"></script>
+<script src="data-dp600.js"></script>
+<script src="data-testgorilla.js"></script>
+<script src="data-bairesdev.js"></script>
+<script src="data-santander.js"></script>
+<script src="data-alkemy.js"></script>
+<script src="data-hackerrank23.js"></script>
+<script src="data-bairesdev-java.js"></script>
+<script src="data-softserve-extra.js"></script>
+<script src="data-dp600-lab.js"></script>
+<script src="data-ai103-pdf.js"></script>
+<script src="data-ai103-cases.js"></script>
+<script src="data-ai103-examples.js"></script>
+<script src="data-saa.js"></script>
+<script>
+const app=document.getElementById('app');
+const TESTS=[{id:'hr',title:'Java 8 – HackerRank',Q:HR_Q,E:HR_E},{id:'ss',title:'Java – SoftServe',Q:SS_Q,E:SS_E},{id:'jv21',title:'Java 21',Q:JV21_Q,E:JV21_E},{id:'sql',title:'SQL (estándar / PostgreSQL / SQL Server)',Q:SQL_Q,E:SQL_E},{id:'senior',title:'Prueba Java Senior',Q:SEN_Q,E:SEN_E},
+{id:'tg',g:'Aptitudes y lógica',title:'Lógica y aptitudes – TestGorilla',Q:TG_Q,E:TG_E},
+{id:'bd',g:'Aptitudes y lógica',title:'Resolución de problemas – BairesDev',Q:BD_Q,E:BD_E},
+{id:'santander',g:'Aptitudes y lógica',title:'Comprensión verbal – Santander Open Academy',Q:SANTANDER_Q,E:SANTANDER_E},
+{id:'aws',g:'Certificaciones',title:'AWS Certified Cloud Practitioner',Q:AWS_Q,E:AWS_E},
+{id:'saa',g:'Certificaciones',title:'AWS Certified Solutions Architect – Associate (SAA-C03)',Q:SAA_Q,E:SAA_E},
+{id:'ai200',g:'Certificaciones',title:'Azure AI Cloud Developer Associate (AI-200)',Q:AI200_Q,E:AI200_E},
+{id:'dp300',g:'Certificaciones',title:'Azure Database Administrator Associate (DP-300)',Q:DP300_Q,E:DP300_E},
+{id:'ai103',g:'Certificaciones',title:'Desarrollo de aplicaciones y agentes con Azure AI (AI-103)',Q:AI103_Q,E:AI103_E},
+{id:'ai103b',g:'Certificaciones',title:'AI-103 Azure AI Apps and Agents Developer: banco de práctica (PDF)',Q:AI103B_Q,E:AI103B_E},
+{id:'ai103c',g:'Certificaciones',title:'AI-103: casos y escenarios (preguntas originales)',Q:AI103C_Q,E:AI103C_E},
+{id:'ai103d',g:'Certificaciones',title:'AI-103: 15 ejemplos resueltos por dominio',Q:AI103D_Q,E:AI103D_E},
+{id:'sc900',g:'Certificaciones',title:'SC-900: Seguridad, cumplimiento e identidad de Microsoft',Q:SC900_Q,E:SC900_E},
+{id:'dp600',g:'Certificaciones',title:'DP-600: Microsoft Fabric Analytics Engineer',Q:DP600_Q,E:DP600_E},
+{id:'dp600l',g:'Certificaciones',title:'DP-600: evaluaciones de Learn y laboratorio de DAX',Q:DP600L_Q,E:DP600L_E},
+{id:'alkemy',g:'Certificaciones',title:'Fundamentos de ciberseguridad e infraestructura (Alkemy)',Q:ALKEMY_Q,E:ALKEMY_E},
+{id:'hr23',g:'Aptitudes y lógica',title:'Programación – Hacker Rank (23people)',Q:HR23_Q,E:HR23_E},
+{id:'bjava',title:'Java – BairesDev (Java Proficiency Test)',Q:BJAVA_Q,E:BJAVA_E},
+{id:'ssx',title:'Java – Intensive SoftServe (ampliado)',Q:SSX_Q,E:SSX_E},
+{id:'gh600',g:'Certificaciones',title:'GitHub Certified: Agentic AI Developer (GH-600)',Q:GH600_Q,E:GH600_E}];
+const MAX_Q=60; // máximo de preguntas por intento, como en los exámenes reales
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let T,list,i,score,wrong;
+
+function home(){
+  const btn=t=>`<button class="big" data-id="${t.id}">${t.title}<br><small>${t.Q.length>MAX_Q?MAX_Q+' de '+t.Q.length:t.Q.length} preguntas${t.Q[0]&&t.Q[0].t?' · '+topicsOf(t).length+' temas':''}</small></button>`;
+  const groups=[...new Set(TESTS.map(t=>t.g||'Java y SQL'))];
+  app.innerHTML=`<h1>Elige la prueba</h1>`+groups.map(g=>`<h2 style="font-size:1rem">${g}</h2>`+TESTS.filter(t=>(t.g||'Java y SQL')===g).map(btn).join('')).join('');
+  app.querySelectorAll('button.big').forEach(b=>b.onclick=()=>options(TESTS.find(t=>t.id===b.dataset.id)));
+}
+
+const topicsOf=t=>[...new Set(t.Q.map(q=>q.t).filter(Boolean))];
+function options(t){
+  T=t;
+  app.innerHTML=`<h1>${t.title}</h1>${t.Q.length>MAX_Q?`<p class="meta">Cada intento muestra ${MAX_Q} preguntas elegidas al azar entre ${t.Q.length}.</p>`:''}
+  <label><input type="checkbox" id="shQ" checked> Mezclar preguntas</label><br>
+  <label><input type="checkbox" id="shO" checked> Mezclar opciones</label><br>
+  <label><input type="checkbox" id="onlyW"> Solo las que fallé antes</label><br>
+  ${topicsOf(t).length?`<h3 style="font-size:1rem;margin-bottom:.3rem">Temas</h3>`+topicsOf(t).map((x,n)=>`<label><input type="checkbox" class="tp" value="${n}" checked> ${esc(x)} <span class="meta">(${t.Q.filter(q=>q.t===x).length})</span></label><br>`).join(''):''}
+  <button id="go">Comenzar</button><button class="sec" id="back">Volver</button>`;
+  document.getElementById('back').onclick=home;
+  document.getElementById('go').onclick=()=>{
+    let idx=T.Q.map((_,k)=>k);
+    const tps=[...document.querySelectorAll('.tp')];
+    if(tps.length){const ok=tps.filter(e=>e.checked).map(e=>topicsOf(T)[+e.value]); idx=idx.filter(k=>ok.includes(T.Q[k].t)); if(!idx.length) return;}
+    if(document.getElementById('onlyW').checked){
+      const w=JSON.parse(localStorage['wrong_'+T.id]||'[]').filter(k=>idx.includes(k)); if(w.length) idx=w;
+    }
+    // cada intento toma una muestra aleatoria distinta de hasta MAX_Q preguntas
+    if(idx.length>MAX_Q) idx=shuffle(idx).slice(0,MAX_Q);
+    if(document.getElementById('shQ').checked) idx=shuffle(idx); else idx.sort((a,b)=>a-b);
+    const so=document.getElementById('shO').checked;
+    list=idx.map(k=>{const qq=T.Q[k];let order=qq.o.map((_,x)=>x); if(so||qq.ord){order=shuffle(order); while(qq.ord&&qq.o.length>1&&order.every((v,p)=>v===p)) order=shuffle(order);} return {k,q:qq,order}});
+    i=0;score=0;wrong=[];show();
+  };
+}
+
+let answers;
+function show(){ answers=[]; renderQ(i); }
+
+function feedback(pos){
+  const {q,k}=list[pos], r=answers[pos], ex=T.E[k]||[];
+  if(q.ord){
+    const seq='<ol>'+q.o.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>';
+    return `<div class="banner ${r.good?'g':'r'}"><b>${r.good?'Correcto':'Incorrecto'}:</b> el orden correcto es:${seq}${q.n?'<i>'+esc(q.n)+'</i>':''}</div>`;
+  }
+  const clean=s=>s.replace(/\s*Es (la respuesta|correcta)\.?/,'').trim();
+  const cor=q.c.map(x=>`«${q.o[x]}»${ex[x]?': '+clean(ex[x]):''}`).join(' ');
+  const oth=q.o.map((t,x)=>q.c.includes(x)||!ex[x]?null:`«${t}»: ${ex[x]}`).filter(Boolean).join(' ');
+  let txt=(r.good?'<b>Correcto:</b> ':'<b>Incorrecto:</b> ')+(q.c.length>1?'Las respuestas correctas son: ':'La respuesta correcta es ')+esc(cor)+(oth?' <br><br>Las demás opciones: '+esc(oth):'');
+  if(q.n)txt+=' <br><br><i>'+esc(q.n)+'</i>';
+  return `<div class="banner ${r.good?'g':'r'}">${txt}</div>`;
+}
+
+function renderQ(pos){
+  const {q,order}=list[pos]; const multi=q.c.length>1||q.m; const r=answers[pos];
+  const nav=list.map((_,p)=>{
+    const st=answers[p]?(answers[p].good?'g':'r'):'';
+    return `<button class="nb ${st} ${p===pos?'cur':''}" data-p="${p}" ${p>i?'disabled':''} title="Pregunta ${p+1}">${p+1}</button>`}).join('');
+  app.innerHTML=`<div class="layout"><nav><div class="meta">Preguntas</div>${nav}</nav><div class="main">
+  <div class="meta">${T.title}${q.t?' · '+esc(q.t):''} · Pregunta ${pos+1} de ${list.length} · Aciertos: ${score}${r&&pos<i?' · <b>Revisando</b>':''}</div>
+  <div class="bar"><div style="width:${i/list.length*100}%"></div></div>
+  <h2 style="font-size:1.1rem">${esc(q.q)}</h2>${q.code?`<pre class="code">${esc(q.code)}</pre>`:''}${q.ord?'<div class="meta">Asigna a cada paso su posición (1 = primero).</div>':multi?'<div class="meta">Selecciona una o más.</div>':''}
+  <div id="fb">${r?feedback(pos):''}</div><div id="opts">${q.ord?order.map(x=>{const v=r?r.sel[x]:'';return `<label class="opt"><select class="os" data-x="${x}" ${r?'disabled':''}><option value="">–</option>${q.o.map((_,p)=>`<option value="${p+1}" ${v==p+1?'selected':''}>${p+1}</option>`).join('')}</select> ${esc(q.o[x])}</label>`}).join(''):order.map(x=>`<label class="opt"><input type="${multi?'checkbox':'radio'}" name="o" value="${x}" ${r?'disabled':''} ${r&&r.sel.includes(x)?'checked':''}> ${esc(q.o[x])}</label>`).join('')}</div>
+  <button id="chk">${!r?'Comprobar':pos<i?'Volver a la pregunta actual':(i+1<list.length?'Siguiente':'Ver resultado')}</button></div></div>`;
+  app.querySelectorAll('button.nb').forEach(b=>b.onclick=()=>renderQ(+b.dataset.p));
+  document.getElementById('chk').onclick=()=>{
+    if(!answers[pos]) return check(pos);
+    if(pos<i) return renderQ(i);
+    i++; i<list.length?renderQ(i):end();
+  };
+}
+
+function check(pos){
+  const {q,k}=list[pos];
+  if(q.ord){
+    const sels=[...document.querySelectorAll('select.os')], val={};
+    sels.forEach(e=>val[+e.dataset.x]=+e.value);
+    const vs=Object.values(val);
+    if(vs.some(v=>!v)||new Set(vs).size!==vs.length){alert('Asigna una posición distinta a cada paso.');return}
+    const good=q.o.every((_,x)=>val[x]===x+1);
+    answers[pos]={sel:val,good}; if(good)score++; else wrong.push(k);
+    return renderQ(pos);
+  }
+  const sel=[...document.querySelectorAll('input[name=o]:checked')].map(e=>+e.value);
+  if(!sel.length)return;
+  const good=sel.length===q.c.length&&sel.every(x=>q.c.includes(x));
+  answers[pos]={sel,good};
+  if(good)score++; else wrong.push(k);
+  renderQ(pos);
+}
+
+function end(){
+  localStorage['wrong_'+T.id]=JSON.stringify(wrong);
+  app.innerHTML=`<h1>Resultado: ${score} / ${list.length} (${Math.round(score/list.length*100)}%)</h1>
+  ${wrong.length?'<p>Falladas:</p><ul>'+wrong.map(k=>`<li>${esc(T.Q[k].q)}</li>`).join('')+'</ul>':'<p>¡Todo correcto!</p>'}
+  <button id="again">Volver al inicio</button>`;
+  document.getElementById('again').onclick=home;
+}
+home();
+</script></body></html>
