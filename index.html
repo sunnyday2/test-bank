@@ -13,7 +13,7 @@ label.opt:hover{background:#f0f4ff}
 button{padding:.6rem 1.2rem;border:0;border-radius:8px;background:#2f5fd0;color:#fff;font-size:1rem;cursor:pointer;margin:.8rem .5rem 0 0}
 button.sec{background:#777}button:disabled{opacity:.5}
 .bar{height:6px;background:#ddd;border-radius:3px;margin-bottom:1rem}.bar div{height:100%;background:#2f5fd0;border-radius:3px}
-pre.code{background:#fff;border:1px solid #ccd;border-radius:6px;padding:.8rem;overflow:auto;font-size:.9rem}button.big{display:block;width:100%;text-align:left;font-size:1.1rem;padding:1rem;margin:.6rem 0}button.big small{opacity:.8}.layout{display:flex;gap:1rem}nav{width:92px;flex-shrink:0;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;max-height:75vh;overflow:auto;border-right:1px solid #ddd;padding-right:.8rem}nav .meta{width:100%}.main{flex:1;min-width:0}.nb{margin:0;padding:.35rem 0;width:36px;background:#ddd;color:#222;font-size:.85rem}.nb.g{background:#2e9e4f;color:#fff}.nb.r{background:#d33;color:#fff}.nb.cur{outline:3px solid #2f5fd0}.nb:disabled{opacity:.45;cursor:default}</style></head><body><div class="card" id="app"></div>
+pre.code{background:#fff;border:1px solid #ccd;border-radius:6px;padding:.8rem;overflow:auto;font-size:.9rem}button.big{display:block;width:100%;text-align:left;font-size:1.1rem;padding:1rem;margin:.6rem 0}details.fam{margin:.6rem 0;border:1px solid #ccd;border-radius:8px;background:#fff;padding:.2rem .8rem .6rem}details.fam>summary{cursor:pointer;font-size:1.1rem;font-weight:600;padding:.7rem 0}details.fam button.big{margin:.4rem 0} button.big small{opacity:.8}.layout{display:flex;gap:1rem}nav{width:92px;flex-shrink:0;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;max-height:75vh;overflow:auto;border-right:1px solid #ddd;padding-right:.8rem}nav .meta{width:100%}.main{flex:1;min-width:0}.nb{margin:0;padding:.35rem 0;width:36px;background:#ddd;color:#222;font-size:.85rem}.nb.g{background:#2e9e4f;color:#fff}.nb.r{background:#d33;color:#fff}.nb.cur{outline:3px solid #2f5fd0}.nb:disabled{opacity:.45;cursor:default}</style></head><body><div class="card" id="app"></div>
 <script src="data-hackerrank.js"></script>
 <script src="data-softserve.js"></script>
 <script src="data-java21.js"></script>
@@ -41,7 +41,7 @@ pre.code{background:#fff;border:1px solid #ccd;border-radius:6px;padding:.8rem;o
 <script src="data-saa.js"></script>
 <script>
 const app=document.getElementById('app');
-const TESTS=[{id:'hr',title:'Java 8 – HackerRank',Q:HR_Q,E:HR_E},{id:'ss',title:'Java – SoftServe',Q:SS_Q,E:SS_E},{id:'jv21',title:'Java 21',Q:JV21_Q,E:JV21_E},{id:'sql',title:'SQL (estándar / PostgreSQL / SQL Server)',Q:SQL_Q,E:SQL_E},{id:'senior',title:'Prueba Java Senior',Q:SEN_Q,E:SEN_E},
+const TESTS=[{id:'hr',title:'Java 8 – HackerRank',Q:HR_Q,E:HR_E},{id:'ss',x:'Java – SoftServe',s:'Banco base',title:'Java – SoftServe',Q:SS_Q,E:SS_E},{id:'jv21',title:'Java 21',Q:JV21_Q,E:JV21_E},{id:'sql',title:'SQL (estándar / PostgreSQL / SQL Server)',Q:SQL_Q,E:SQL_E},{id:'senior',title:'Prueba Java Senior',Q:SEN_Q,E:SEN_E},
 {id:'tg',g:'Aptitudes y lógica',title:'Lógica y aptitudes – TestGorilla',Q:TG_Q,E:TG_E},
 {id:'bd',g:'Aptitudes y lógica',title:'Resolución de problemas – BairesDev',Q:BD_Q,E:BD_E},
 {id:'santander',g:'Aptitudes y lógica',title:'Comprensión verbal – Santander Open Academy',Q:SANTANDER_Q,E:SANTANDER_E},
@@ -49,18 +49,18 @@ const TESTS=[{id:'hr',title:'Java 8 – HackerRank',Q:HR_Q,E:HR_E},{id:'ss',titl
 {id:'saa',g:'Certificaciones',title:'AWS Certified Solutions Architect – Associate (SAA-C03)',Q:SAA_Q,E:SAA_E},
 {id:'ai200',g:'Certificaciones',title:'Azure AI Cloud Developer Associate (AI-200)',Q:AI200_Q,E:AI200_E},
 {id:'dp300',g:'Certificaciones',title:'Azure Database Administrator Associate (DP-300)',Q:DP300_Q,E:DP300_E},
-{id:'ai103',g:'Certificaciones',title:'Desarrollo de aplicaciones y agentes con Azure AI (AI-103)',Q:AI103_Q,E:AI103_E},
-{id:'ai103b',g:'Certificaciones',title:'AI-103 Azure AI Apps and Agents Developer: banco de práctica (PDF)',Q:AI103B_Q,E:AI103B_E},
-{id:'ai103c',g:'Certificaciones',title:'AI-103: casos y escenarios (preguntas originales)',Q:AI103C_Q,E:AI103C_E},
-{id:'ai103d',g:'Certificaciones',title:'AI-103: 15 ejemplos resueltos por dominio',Q:AI103D_Q,E:AI103D_E},
-{id:'ai103e',g:'Certificaciones',title:'AI-103: Train Questions (Exam A, 30 preguntas con hotspot y arrastrar)',Q:AI103T_Q,E:AI103T_E},
+{id:'ai103',g:'Certificaciones',x:'AI-103: Desarrollo de aplicaciones y agentes con Azure AI',s:'Banco principal',title:'Desarrollo de aplicaciones y agentes con Azure AI (AI-103)',Q:AI103_Q,E:AI103_E},
+{id:'ai103b',g:'Certificaciones',x:'AI-103: Desarrollo de aplicaciones y agentes con Azure AI',s:'Banco de práctica (PDF)',title:'AI-103 Azure AI Apps and Agents Developer: banco de práctica (PDF)',Q:AI103B_Q,E:AI103B_E},
+{id:'ai103c',g:'Certificaciones',x:'AI-103: Desarrollo de aplicaciones y agentes con Azure AI',s:'Casos y escenarios (preguntas originales)',title:'AI-103: casos y escenarios (preguntas originales)',Q:AI103C_Q,E:AI103C_E},
+{id:'ai103d',g:'Certificaciones',x:'AI-103: Desarrollo de aplicaciones y agentes con Azure AI',s:'15 ejemplos resueltos por dominio',title:'AI-103: 15 ejemplos resueltos por dominio',Q:AI103D_Q,E:AI103D_E},
+{id:'ai103e',g:'Certificaciones',x:'AI-103: Desarrollo de aplicaciones y agentes con Azure AI',s:'Train Questions (Exam A, 30 preguntas con hotspot y arrastrar)',title:'AI-103: Train Questions (Exam A, 30 preguntas con hotspot y arrastrar)',Q:AI103T_Q,E:AI103T_E},
 {id:'sc900',g:'Certificaciones',title:'SC-900: Seguridad, cumplimiento e identidad de Microsoft',Q:SC900_Q,E:SC900_E},
-{id:'dp600',g:'Certificaciones',title:'DP-600: Microsoft Fabric Analytics Engineer',Q:DP600_Q,E:DP600_E},
-{id:'dp600l',g:'Certificaciones',title:'DP-600: evaluaciones de Learn y laboratorio de DAX',Q:DP600L_Q,E:DP600L_E},
+{id:'dp600',g:'Certificaciones',x:'DP-600: Microsoft Fabric Analytics Engineer',s:'Microsoft Fabric Analytics Engineer',title:'DP-600: Microsoft Fabric Analytics Engineer',Q:DP600_Q,E:DP600_E},
+{id:'dp600l',g:'Certificaciones',x:'DP-600: Microsoft Fabric Analytics Engineer',s:'Evaluaciones de Learn y laboratorio de DAX',title:'DP-600: evaluaciones de Learn y laboratorio de DAX',Q:DP600L_Q,E:DP600L_E},
 {id:'alkemy',g:'Certificaciones',title:'Fundamentos de ciberseguridad e infraestructura (Alkemy)',Q:ALKEMY_Q,E:ALKEMY_E},
 {id:'hr23',g:'Aptitudes y lógica',title:'Programación – Hacker Rank (23people)',Q:HR23_Q,E:HR23_E},
 {id:'bjava',title:'Java – BairesDev (Java Proficiency Test)',Q:BJAVA_Q,E:BJAVA_E},
-{id:'ssx',title:'Java – Intensive SoftServe (ampliado)',Q:SSX_Q,E:SSX_E},
+{id:'ssx',x:'Java – SoftServe',s:'Intensive (ampliado)',title:'Java – Intensive SoftServe (ampliado)',Q:SSX_Q,E:SSX_E},
 {id:'gh600',g:'Certificaciones',title:'GitHub Certified: Agentic AI Developer (GH-600)',Q:GH600_Q,E:GH600_E}];
 const MAX_Q=60; // máximo de preguntas por intento, como en los exámenes reales
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -70,7 +70,13 @@ let T,list,i,score,wrong;
 function home(){
   const btn=t=>`<button class="big" data-id="${t.id}">${t.title}<br><small>${t.Q.length>MAX_Q?MAX_Q+' de '+t.Q.length:t.Q.length} preguntas${t.Q[0]&&t.Q[0].t?' · '+topicsOf(t).length+' temas':''}</small></button>`;
   const groups=[...new Set(TESTS.map(t=>t.g||'Java y SQL'))];
-  app.innerHTML=`<h1>Elige la prueba</h1>`+groups.map(g=>`<h2 style="font-size:1rem">${g}</h2>`+TESTS.filter(t=>(t.g||'Java y SQL')===g).map(btn).join('')).join('');
+  const sub=t=>btn({...t,title:t.s});
+  const block=g=>{const seen=new Set();return TESTS.filter(t=>(t.g||'Java y SQL')===g).map(t=>{
+    if(!t.x) return btn(t);
+    if(seen.has(t.x)) return ''; seen.add(t.x);
+    const fam=TESTS.filter(u=>u.x===t.x);
+    return `<details class="fam"><summary>${esc(t.x)} <span class="meta">(${fam.length} pruebas)</span></summary>${fam.map(sub).join('')}</details>`}).join('')};
+  app.innerHTML=`<h1>Elige la prueba</h1>`+groups.map(g=>`<h2 style="font-size:1rem">${g}</h2>`+block(g)).join('');
   app.querySelectorAll('button.big').forEach(b=>b.onclick=()=>options(TESTS.find(t=>t.id===b.dataset.id)));
 }
 
